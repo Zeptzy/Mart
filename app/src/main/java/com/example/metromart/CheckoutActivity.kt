@@ -27,7 +27,14 @@ class CheckoutActivity : AppCompatActivity() {
 
         findViewById<ImageView>(R.id.btnBackCheckout).setOnClickListener { finish() }
 
-        // Fill order summary
+        // ── Load saved delivery address from SharedPreferences ────
+        val prefs           = getSharedPreferences("MetromartUser", MODE_PRIVATE)
+        val savedAddress    = prefs.getString("USER_ADDRESS", "") ?: ""
+        val etDeliveryAddress = findViewById<EditText>(R.id.etDeliveryAddress)
+        etDeliveryAddress.setText(if (savedAddress.isNotEmpty()) savedAddress else "")
+        etDeliveryAddress.hint = if (savedAddress.isEmpty()) "Enter your full delivery address" else savedAddress
+
+        // ── Fill order summary ────────────────────────────────────
         val summaryContainer = findViewById<LinearLayout>(R.id.orderSummaryContainer)
         CartManager.getItems().forEach { item ->
             val row = LinearLayout(this)
@@ -62,15 +69,15 @@ class CheckoutActivity : AppCompatActivity() {
             summaryContainer.addView(row)
         }
 
-        // Fill totals
+        // ── Fill totals ───────────────────────────────────────────
         val subtotal = CartManager.getTotal()
         val total = subtotal + 49.0
         findViewById<TextView>(R.id.tvCheckoutSubtotal).text = "₱${"%.2f".format(subtotal)}"
         findViewById<TextView>(R.id.tvCheckoutTotal).text = "₱${"%.2f".format(total)}"
 
-        // Place Order
+        // ── Place Order ───────────────────────────────────────────
         findViewById<MaterialButton>(R.id.btnPlaceOrder).setOnClickListener {
-            val address = findViewById<EditText>(R.id.etDeliveryAddress).text.toString().trim()
+            val address = etDeliveryAddress.text.toString().trim()
             if (address.isEmpty()) {
                 Toast.makeText(this, "Please enter your delivery address", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -82,7 +89,7 @@ class CheckoutActivity : AppCompatActivity() {
                 R.id.rbMaya  -> "Maya"
                 R.id.rbCard  -> "Credit/Debit Card"
                 R.id.rbCOD   -> "Cash on Delivery"
-                else -> "Cash on Delivery"
+                else         -> "Cash on Delivery"
             }
 
             val intent = Intent(this, OrderConfirmationActivity::class.java)

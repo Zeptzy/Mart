@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,26 +13,31 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Metromart">
+
+        <!-- Splash screen is the launcher -->
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Metromart">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- All activities -->
+        <activity android:name=".MainActivity" />
         <activity android:name=".DashboardActivity" />
         <activity android:name=".ProfileActivity" />
         <activity android:name=".RegisterActivity" />
         <activity android:name=".ChangePasswordActivity" />
+        <activity android:name=".EditProfileActivity" />
         <activity android:name=".CategoryActivity" />
         <activity android:name=".CartActivity" />
         <activity android:name=".CheckoutActivity" />
         <activity android:name=".OrderConfirmationActivity" />
-
-        <!-- 👇 ADD THIS LINE HERE -->
-        <activity android:name=".EditProfileActivity" />
+        <activity android:name=".StoreActivity" />
+        <activity android:name=".MyOrdersActivity" />
 
     </application>
 

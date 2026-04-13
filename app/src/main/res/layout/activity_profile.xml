@@ -8,15 +8,14 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
-    <!-- ===== HEADER + AVATAR (merged into one green block) ===== -->
+    <!-- GREEN HEADER + AVATAR -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="#1A7C3E"
-        android:paddingBottom="32dp">
+        android:paddingBottom="28dp">
 
-        <!-- Top bar: Back + Title -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="64dp"
@@ -47,20 +46,17 @@
 
         </LinearLayout>
 
-        <!-- Avatar + Name centered inside green header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center">
 
-            <!-- Avatar with camera badge -->
             <FrameLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp">
 
-                <!-- Avatar Circle -->
                 <TextView
                     android:id="@+id/tvAvatar"
                     android:layout_width="96dp"
@@ -72,7 +68,6 @@
                     android:textStyle="bold"
                     android:background="@drawable/avatar_bg" />
 
-                <!-- Camera Badge -->
                 <TextView
                     android:layout_width="28dp"
                     android:layout_height="28dp"
@@ -84,7 +79,6 @@
 
             </FrameLayout>
 
-            <!-- Name -->
             <TextView
                 android:id="@+id/tvProfileName"
                 android:layout_width="wrap_content"
@@ -93,31 +87,28 @@
                 android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="4dp" />
+                android:layout_marginBottom="6dp" />
 
-            <!-- Member badge -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⭐ MetroMart Member"
+                android:text="⭐  MetroMart Member"
                 android:textColor="#DDFFFFFF"
                 android:textSize="12sp"
                 android:background="@drawable/member_badge_bg"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:paddingTop="4dp"
-                android:paddingBottom="4dp" />
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp" />
 
         </LinearLayout>
-
     </LinearLayout>
 
-    <!-- ===== SCROLLABLE CONTENT ===== -->
+    <!-- SCROLLABLE CONTENT -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="-1dp">
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -128,7 +119,7 @@
             android:paddingTop="20dp"
             android:paddingBottom="32dp">
 
-            <!-- SECTION LABEL -->
+            <!-- ACCOUNT INFO LABEL -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -139,7 +130,7 @@
                 android:letterSpacing="0.08"
                 android:layout_marginBottom="10dp" />
 
-            <!-- INFO CARD (all 3 fields in one card) -->
+            <!-- INFO CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -147,159 +138,51 @@
                 android:background="@drawable/info_card_bg"
                 android:layout_marginBottom="20dp">
 
-                <!-- Full Name Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
-
-                    <!-- Icon -->
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="👤"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_green"
-                        android:layout_marginEnd="14dp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Full Name"
-                            android:textColor="#888888"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.04" />
-
-                        <TextView
-                            android:id="@+id/tvName"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Juan Dela Cruz"
-                            android:textColor="#1A1A1A"
-                            android:textSize="15sp"
-                            android:layout_marginTop="2dp" />
-
+                <!-- Full Name -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="👤" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_green" android:layout_marginEnd="14dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full Name" android:textColor="#888888" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.04" />
+                        <TextView android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Juan Dela Cruz" android:textColor="#1A1A1A" android:textSize="15sp" android:layout_marginTop="2dp" />
                     </LinearLayout>
-
                 </LinearLayout>
 
-                <!-- Divider -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#F0F0F0"
-                    android:layout_marginStart="66dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginStart="66dp" />
 
-                <!-- Email Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="✉️"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_green"
-                        android:layout_marginEnd="14dp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Email Address"
-                            android:textColor="#888888"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.04" />
-
-                        <TextView
-                            android:id="@+id/tvProfileEmail"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="user@metromart.com"
-                            android:textColor="#1A1A1A"
-                            android:textSize="15sp"
-                            android:layout_marginTop="2dp" />
-
+                <!-- Email -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="✉️" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_green" android:layout_marginEnd="14dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Email Address" android:textColor="#888888" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.04" />
+                        <TextView android:id="@+id/tvProfileEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="user@metromart.com" android:textColor="#1A1A1A" android:textSize="15sp" android:layout_marginTop="2dp" />
                     </LinearLayout>
-
                 </LinearLayout>
 
-                <!-- Divider -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#F0F0F0"
-                    android:layout_marginStart="66dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginStart="66dp" />
 
-                <!-- Phone Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="📱"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_green"
-                        android:layout_marginEnd="14dp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Phone Number"
-                            android:textColor="#888888"
-                            android:textSize="11sp"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.04" />
-
-                        <TextView
-                            android:id="@+id/tvPhone"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="+63 912 345 6789"
-                            android:textColor="#1A1A1A"
-                            android:textSize="15sp"
-                            android:layout_marginTop="2dp" />
-
+                <!-- Phone -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="📱" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_green" android:layout_marginEnd="14dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Phone Number" android:textColor="#888888" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.04" />
+                        <TextView android:id="@+id/tvPhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+63 912 345 6789" android:textColor="#1A1A1A" android:textSize="15sp" android:layout_marginTop="2dp" />
                     </LinearLayout>
+                </LinearLayout>
 
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginStart="66dp" />
+
+                <!-- Address -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="📍" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_green" android:layout_marginEnd="14dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delivery Address" android:textColor="#888888" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.04" />
+                        <TextView android:id="@+id/tvAddress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Not set" android:textColor="#1A1A1A" android:textSize="15sp" android:layout_marginTop="2dp" />
+                    </LinearLayout>
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- SECTION LABEL -->
+            <!-- ACCOUNT SETTINGS LABEL -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -316,133 +199,46 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/info_card_bg"
-                android:layout_marginBottom="20dp">
+                android:layout_marginBottom="16dp">
 
-                <!-- Edit Profile Row -->
-                <LinearLayout
-                    android:id="@+id/btnEditProfile"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="✏️"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_blue"
-                        android:layout_marginEnd="14dp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Edit Profile"
-                        android:textColor="#1A1A1A"
-                        android:textSize="15sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="#BBBBBB"
-                        android:textSize="22sp" />
-
+                <!-- Edit Profile -->
+                <LinearLayout android:id="@+id/btnEditProfile" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:clickable="true" android:focusable="true">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="✏️" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_blue" android:layout_marginEnd="14dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Edit Profile" android:textColor="#1A1A1A" android:textSize="15sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#BBBBBB" android:textSize="22sp" />
                 </LinearLayout>
 
-                <!-- Divider -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#F0F0F0"
-                    android:layout_marginStart="66dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginStart="66dp" />
 
-                <!-- Change Password Row -->
-                <LinearLayout
-                    android:id="@+id/btnChangePassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp"
-                    android:clickable="true"
-                    android:focusable="true">
+                <!-- Change Password -->
+                <LinearLayout android:id="@+id/btnChangePassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:clickable="true" android:focusable="true">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="🔒" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_orange" android:layout_marginEnd="14dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Change Password" android:textColor="#1A1A1A" android:textSize="15sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#BBBBBB" android:textSize="22sp" />
+                </LinearLayout>
 
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="🔒"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_orange"
-                        android:layout_marginEnd="14dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0F0F0" android:layout_marginStart="66dp" />
 
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Change Password"
-                        android:textColor="#1A1A1A"
-                        android:textSize="15sp" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="#BBBBBB"
-                        android:textSize="22sp" />
-
+                <!-- My Orders -->
+                <LinearLayout android:id="@+id/btnMyOrders" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:clickable="true" android:focusable="true">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="📦" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_teal" android:layout_marginEnd="14dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="My Orders" android:textColor="#1A1A1A" android:textSize="15sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#BBBBBB" android:textSize="22sp" />
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- LOGOUT BUTTON -->
+            <!-- LOGOUT -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/info_card_bg">
 
-                <LinearLayout
-                    android:id="@+id/btnLogout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:padding="16dp"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <TextView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:text="🚪"
-                        android:textSize="18sp"
-                        android:gravity="center"
-                        android:background="@drawable/icon_circle_red"
-                        android:layout_marginEnd="14dp" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Log Out"
-                        android:textColor="#D32F2F"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="#BBBBBB"
-                        android:textSize="22sp" />
-
+                <LinearLayout android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="16dp" android:clickable="true" android:focusable="true">
+                    <TextView android:layout_width="36dp" android:layout_height="36dp" android:text="🚪" android:textSize="18sp" android:gravity="center" android:background="@drawable/icon_circle_red" android:layout_marginEnd="14dp" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Log Out" android:textColor="#D32F2F" android:textSize="15sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="#BBBBBB" android:textSize="22sp" />
                 </LinearLayout>
 
             </LinearLayout>

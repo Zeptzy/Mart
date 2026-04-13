@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
-import kotlin.random.Random
 
 class OrderConfirmationActivity : AppCompatActivity() {
 
@@ -27,16 +26,29 @@ class OrderConfirmationActivity : AppCompatActivity() {
         val payment = intent.getStringExtra("PAYMENT") ?: "Cash on Delivery"
         val total   = intent.getDoubleExtra("TOTAL", 0.0)
 
-        // Generate random order number
-        val orderNum = "MM-${Random.nextInt(100000, 999999)}"
+        // ✅ Save order to OrderManager BEFORE clearing cart
+        val cartItems = CartManager.getItems()
+        val orderNum  = OrderManager.addOrder(cartItems, address, payment, total)
 
+        // Simulate status progression
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            OrderManager.updateStatus(orderNum, "Processing")
+        }, 5000)
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            OrderManager.updateStatus(orderNum, "Out for Delivery")
+        }, 10000)
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            OrderManager.updateStatus(orderNum, "Delivered")
+        }, 20000)
+
+        // Set UI
         findViewById<TextView>(R.id.tvOrderNumber).text    = "Order #$orderNum"
         findViewById<TextView>(R.id.tvConfirmAddress).text = address
         findViewById<TextView>(R.id.tvConfirmPayment).text = payment
         findViewById<TextView>(R.id.tvConfirmTotal).text   = "₱${"%.2f".format(total)}"
         findViewById<TextView>(R.id.tvConfirmETA).text     = "Today, within 90 minutes"
 
-        // Clear cart after order
+        // Clear cart after saving order
         CartManager.clear()
 
         // Back to Home

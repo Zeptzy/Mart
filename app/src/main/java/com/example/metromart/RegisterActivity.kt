@@ -1,5 +1,5 @@
 package com.example.metromart
-
+import com.google.firebase.auth.FirebaseAuth
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -12,12 +12,15 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import com.google.firebase.firestore.FirebaseFirestore
 
 class RegisterActivity : AppCompatActivity() {
+    private lateinit var auth: FirebaseAuth
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_register)
+        auth = FirebaseAuth.getInstance()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.registerMain)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -94,26 +97,54 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // ✅ Save user data to SharedPreferences
-            val prefs: SharedPreferences = getSharedPreferences("MetromartUser", MODE_PRIVATE)
-            prefs.edit()
-                .putString("USER_NAME", name)
-                .putString("USER_EMAIL", email)
-                .putString("USER_PHONE", phone)
-                .putString("USER_PASSWORD", password)
-                .apply()
+            // Create user in Firebase Authentication
+            auth.createUserWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this) { task ->
+                    if (task.isSuccessful) {
+                        // Get user ID
+                        val userId = auth.currentUser?.uid
 
-            Toast.makeText(
-                this,
-                "Account created successfully! Please log in. 🎉",
-                Toast.LENGTH_LONG
-            ).show()
+                        // Save user profile to Firestore
+                        val db = FirebaseFirestore.getInstance()
+                        val userMap = hashMapOf(
+                            "name" to name,
+                            "email" to email,
+                            "phone" to phone,
+                            "createdAt" to System.currentTimeMillis()
+                        )
 
-            // Go back to Login
-            val intent = Intent(this, MainActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            startActivity(intent)
-            finish()
+                        db.collection("users")
+                            .document(userId!!)
+                            .set(userMap)
+                            .addOnSuccessListener {
+                                // Also save to SharedPreferences for backward compatibility
+                                val prefs: SharedPreferences = getSharedPreferences("MetromartUser", MODE_PRIVATE)
+                                prefs.edit()
+                                    .putString("USER_NAME", name)
+                                    .putString("USER_EMAIL", email)
+                                    .putString("USER_PHONE", phone)
+                                    .putString("USER_PASSWORD", password)
+                                    .apply()
+
+                                Toast.makeText(
+                                    this,
+                                    "Account created successfully! Please log in. 🎉",
+                                    Toast.LENGTH_LONG
+                                ).show()
+
+                                // Go back to Login
+                                val intent = Intent(this, MainActivity::class.java)
+                                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+                                startActivity(intent)
+                                finish()
+                            }
+                            .addOnFailureListener { e ->
+                                Toast.makeText(this, "Error saving profile: ${e.message}", Toast.LENGTH_LONG).show()
+                            }
+                    } else {
+                        Toast.makeText(this, "Registration failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                    }
+                }
         }
 
         // Back to Login

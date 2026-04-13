@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "985935122703",
+    "project_id": "metromart-d3f4d",
+    "storage_bucket": "metromart-d3f4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:985935122703:android:d031351771b2e3f199ee7a",
+        "android_client_info": {
+          "package_name": "com.example.metromart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAq9PceRbh1tMTKh4RQZdOisYBRpRoHFqg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
